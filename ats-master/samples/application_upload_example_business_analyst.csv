@@ -1,0 +1,4 @@
+full_name,email,phone,source,city,notice_period,resume_url
+Aarav Sharma,aarav.sharma@example.com,+919811112222,Naukri,Jaipur,Immediate,https://example.com/resumes/aarav-sharma.pdf
+Meera Iyer,meera.iyer@example.com,+919822223333,LinkedIn,Pune,30 days,https://example.com/resumes/meera-iyer.pdf
+Kabir Khan,kabir.khan@example.com,+919833334444,Referral,Mumbai,45 days,https://example.com/resumes/kabir-khan.pdf

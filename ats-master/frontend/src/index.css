@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    background: #f8f9fb;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    @apply bg-background text-on-surface antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", Inter, "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+  }
+
+  button,
+  [role="button"],
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  /* Remove native select appearance globally - replaced by custom chevron */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 14px 14px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(0, 93, 181, 0.22);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .app-page {
+    @apply p-6 md:p-8;
+  }
+
+  .app-page-header {
+    @apply mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between;
+  }
+
+  .app-page-title {
+    @apply font-headline text-2xl font-bold tracking-tight text-slate-900 md:text-3xl;
+  }
+
+  .app-page-subtitle {
+    @apply mt-1 text-sm text-slate-500;
+  }
+
+  .app-panel {
+    @apply rounded-2xl border border-white/70 bg-white p-6 shadow-signature;
+  }
+
+  .app-subtle-panel {
+    @apply rounded-2xl bg-slate-50/80 p-4;
+  }
+
+  .app-label {
+    @apply mb-1.5 block text-xs font-semibold text-slate-600;
+  }
+
+  .app-input,
+  .app-select,
+  .app-textarea {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 transition-[background-color,border-color,box-shadow,color] duration-150;
+  }
+
+  .app-input,
+  .app-textarea {
+    @apply placeholder:text-slate-400;
+  }
+
+  .app-input:focus,
+  .app-select:focus,
+  .app-textarea:focus {
+    @apply border-blue-300 bg-white ring-4 ring-blue-100/70;
+    outline: none;
+  }
+
+  .app-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,box-shadow,transform,opacity] duration-150;
+    background: #004384;
+  }
+
+  .app-button:hover {
+    background: #005aaf;
+  }
+
+  .app-button:active {
+    transform: translateY(1px);
+  }
+
+  .app-button:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+
+  .app-button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-[background-color,color,box-shadow] duration-150;
+  }
+
+  .app-button-secondary:hover {
+    @apply bg-slate-200 text-slate-900;
+  }
+
+  .app-button-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,box-shadow,transform,opacity] duration-150;
+  }
+
+  .app-button-danger:hover {
+    @apply bg-red-700;
+  }
+
+  .app-chip-toggle {
+    @apply rounded-lg px-4 py-2 text-sm font-semibold transition-[background-color,color,box-shadow] duration-150;
+  }
+
+  .app-icon-button {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition-[background-color,color,box-shadow,transform] duration-150;
+  }
+
+  .app-icon-button:hover {
+    @apply bg-slate-100 text-slate-800;
+  }
+
+  .app-alert {
+    @apply flex items-start gap-3 rounded-xl border px-4 py-3 text-sm;
+  }
+
+  .app-alert-error {
+    @apply border-red-100 bg-red-50 text-red-700;
+  }
+
+  .app-alert-success {
+    @apply border-emerald-100 bg-emerald-50 text-emerald-700;
+  }
+
+  .app-alert-warning {
+    @apply border-amber-100 bg-amber-50 text-amber-700;
+  }
+
+  .app-modal-shell {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-sm;
+  }
+
+  .app-modal-card {
+    @apply w-full rounded-2xl border border-white/80 bg-white shadow-2xl;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  .app-tooltip {
+    @apply pointer-events-none absolute z-50 rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-[opacity,transform] duration-150;
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .gradient-cta {
+    background: #004384;
+  }
+
+  .gradient-cta:hover {
+    background: #005aaf;
+  }
+
+  .signature-glow {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px -4px rgba(25, 28, 30, 0.06);
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 350, "GRAD" 0, "opsz" 24;
+    vertical-align: middle;
+    line-height: 1;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

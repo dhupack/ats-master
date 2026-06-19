@@ -1,0 +1,9 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm ci --prefix frontend && npm run --prefix frontend build",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    { "source": "/v1/:path*", "destination": "/api/index" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

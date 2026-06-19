@@ -1,0 +1,9 @@
+bot_required_field,label,source_of_truth,where_to_fill,accepted_upload_headers,example_value,enforced_during_application_upload
+job_location,Hiring city / location,job_openings.location,Job Opening form,not_from_upload_csv,Mumbai,yes
+job_title,Job title,job_openings.title,Job Opening form,not_from_upload_csv,Business Analyst,yes
+job_profile_code,Job profile code,job_openings.profile_code,Job Opening form,not_from_upload_csv,BA,yes
+job_department,Department,job_openings.department,Job Opening form,not_from_upload_csv,Operations,yes
+candidate_location,Candidate location,candidates.location,Application upload CSV,"city|location|candidate_location|current_city",Jaipur,yes
+candidate_notice_period,Notice period,candidates.notice_period,Application upload CSV,"notice_period|notice period|notice",30 days,yes
+candidate_email,Candidate email,candidates.email,Application upload CSV,"email|candidate_email",candidate@example.com,yes
+resume_url,Resume URL,candidates.resume_url,Application upload CSV,"resume_url|resume url|cv_url|cv url|resume|cv",https://example.com/resume.pdf,yes
